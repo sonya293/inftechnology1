@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Utils</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        pre { background: #f5f5f5; padding: 10px; }
+        .result { margin: 10px 0; padding: 10px; border-left: 4px solid #007acc; }
+    </style>
+</head>
+<body>
+    <h1>Data Utils - Результаты</h1>
+
+    <script>
+        const users = [
+            { id: 1, name: "Anna", age: 22, city: "Moscow", isActive: true },
+            { id: 2, name: "Oleg", age: 17, city: "Kazan", isActive: false },
+            { id: 3, name: "Ivan", age: 30, city: "Moscow", isActive: true },
+            { id: 4, name: "Maria", age: 25, city: "Sochi", isActive: false }
+        ];
+
+        
+        function getActiveUsers(arr) {
+            return arr.filter(u => u.isActive);
+        }
+
+        
+        const getUserNames = arr => arr.map(u => u.name);
+
+        
+        function findUserById(arr, id) {
+            return arr.find(u => u.id === id) || null;
+        }
+
+        
+        function getUsersStatistics(arr) {
+            return {
+                total: arr.length,
+                active: arr.filter(u => u.isActive).length,
+                inactive: arr.filter(u => !u.isActive).length
+            };
+        }
+
+        
+        function getAverageAge(arr) {
+            if (arr.length === 0) return 0;
+            return Math.round(arr.reduce((s, u) => s + u.age, 0) / arr.length);
+        }
+
+        
+        function groupUsersByCity(arr) {
+            return arr.reduce((acc, u) => {
+                (acc[u.city] = acc[u.city] || []).push(u);
+                return acc;
+            }, {});
+        }
+
+        
+        document.write('<div class="result"><strong>1. Активные пользователи:</strong><br>');
+        document.write(JSON.stringify(getActiveUsers(users), null, 2) + '</div>');
+
+        document.write('<div class="result"><strong>2. Имена пользователей:</strong><br>');
+        document.write(JSON.stringify(getUserNames(users), null, 2) + '</div>');
+
+        document.write('<div class="result"><strong>3. Поиск по ID (id=2):</strong><br>');
+        document.write(JSON.stringify(findUserById(users, 2), null, 2) + '</div>');
+
+        document.write('<div class="result"><strong>4. Статистика:</strong><br>');
+        document.write(JSON.stringify(getUsersStatistics(users), null, 2) + '</div>');
+
+        document.write('<div class="result"><strong>5. Средний возраст:</strong><br>');
+        document.write(getAverageAge(users) + ' лет</div>');
+
+        document.write('<div class="result"><strong>6. Группировка по городам:</strong><br>');
+        document.write(JSON.stringify(groupUsersByCity(users), null, 2) + '</div>');
+    </script>
+</body>
+</html>
